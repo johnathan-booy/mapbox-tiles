@@ -1,0 +1,13 @@
+{
+  "name": "interview-app",
+  "version": "1.0.0",
+  "description": "Monorepo for interview application",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3"
+  }
+}
