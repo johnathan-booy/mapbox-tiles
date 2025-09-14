@@ -7,7 +7,7 @@ server.register(healthRoutes);
 
 const start = async () => {
   try {
-    await server.listen({ port: 8080, host: '0.0.0.0' });
+    server.listen({ port: process.env.PORT ? parseInt(process.env.PORT, 10) : 3000 });
     server.log.info('Server started successfully');
   } catch (err) {
     server.log.error(err);
