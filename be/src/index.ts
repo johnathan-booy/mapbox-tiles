@@ -1,15 +1,18 @@
 import fastify from 'fastify';
+import healthRoutes from '@/routes/healthRoutes.js';
 
-const server = fastify();
+const server = fastify({ logger: true });
 
-server.get('/ping', async (request, reply) => {
-  return 'pong\n';
-});
+server.register(healthRoutes);
 
-server.listen({ port: 8080 }, (err, address) => {
-  if (err) {
-    console.error(err);
+const start = async () => {
+  try {
+    await server.listen({ port: 8080, host: '0.0.0.0' });
+    server.log.info('Server started successfully');
+  } catch (err) {
+    server.log.error(err);
     process.exit(1);
   }
-  console.log(`Server listening at ${address}`);
-});
+};
+
+start();
