@@ -1,4 +1,4 @@
-import { testConnection } from '@/services/database.js';
+import { testConnection } from '@/config/database.js';
 import type { FastifyInstance, FastifyReply } from 'fastify';
 
 export default async function healthRoutes(fastify: FastifyInstance) {
