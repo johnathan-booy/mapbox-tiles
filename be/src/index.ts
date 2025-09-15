@@ -2,10 +2,12 @@ import fastify from 'fastify';
 
 // Routes
 import healthRoutes from '@/routes/healthRoutes.js';
+import userRoutes from '@/routes/userRoutes.js';
 
 const server = fastify({ logger: true });
 
 server.register(healthRoutes);
+server.register(userRoutes);
 
 const start = async () => {
   try {
