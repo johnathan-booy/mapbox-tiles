@@ -5,6 +5,6 @@ import type { TypeBoxTypeProvider } from '@fastify/type-provider-typebox';
 
 export default async function userRoutes(fastify: FastifyTypeBox) {
   const server = fastify.withTypeProvider<TypeBoxTypeProvider>();
-  
+
   server.post('/users', { schema: CreateUserSchema }, UserController.createUser);
 }
