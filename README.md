@@ -52,6 +52,7 @@ DB_NAME=veritree_dev
 
 ### 3. Start the development environment
 
+#### Backend (API) and Database
 ```bash
 # Start all services
 docker-compose up
@@ -67,6 +68,21 @@ This will:
 - Install all npm dependencies
 - Start both the database and API services
 - Set up networking between containers
+
+#### Frontend
+```bash
+# Navigate to frontend directory
+cd fe
+
+# Use correct Node.js version (if using nvm)
+nvm use
+
+# Install dependencies
+npm ci
+
+# Start development server
+npm run dev
+```
 
 ### 4. Verify the setup
 
@@ -111,12 +127,13 @@ docker-compose up --build
 
 - **API Server**: http://localhost:3000
   - Health check: `GET /health`
-
+- **Frontend**: http://localhost:5173 (Vite dev server)
 - **MySQL Database**: localhost:3306
 
 ## Technology Stack
 
 - **Backend**: Fastify, TypeScript, Sequelize
+- **Frontend**: Vue 3, TypeScript, Vite
 - **Database**: MySQL 8.0
 - **Development**: Docker, Docker Compose, tsx (TypeScript execution)
 - **Code Quality**: ESLint, Prettier
