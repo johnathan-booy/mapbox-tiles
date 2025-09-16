@@ -1,4 +1,5 @@
 import fastify from 'fastify';
+import fastifyCors from '@fastify/cors';
 
 // Routes
 import healthRoutes from '@/routes/healthRoutes.js';
@@ -8,6 +9,11 @@ import mapboxTileRoutes from './routes/mapboxTileRoutes.js';
 import categoryRoutes from './routes/categoryRoutes.js';
 
 const server = fastify({ logger: true });
+
+// Add CORS
+server.register(fastifyCors, {
+  origin: '*',
+});
 
 // Global validation error handler
 server.setErrorHandler((error, _request, reply) => {
