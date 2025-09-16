@@ -4,6 +4,7 @@ import fastify from 'fastify';
 import healthRoutes from '@/routes/healthRoutes.js';
 import userRoutes from '@/routes/userRoutes.js';
 import plantingSiteRoutes from './routes/plantingSiteRoutes.js';
+import mapboxTileRoutes from './routes/mapboxTileRoutes.js';
 
 const server = fastify({ logger: true });
 
@@ -23,6 +24,7 @@ server.setErrorHandler((error, _request, reply) => {
 server.register(healthRoutes);
 server.register(userRoutes);
 server.register(plantingSiteRoutes);
+server.register(mapboxTileRoutes);
 
 const start = async () => {
   try {
