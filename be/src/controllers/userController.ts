@@ -1,5 +1,5 @@
 import { UserModel } from '@/models/userModel.js';
-import { CreateUserSchema } from '@/schemas/user.js';
+import { CreateUserSchema } from '@/schemas/userSchema.js';
 import type { FastifyReplyTypeBox, FastifyRequestTypeBox } from '@/types/fastify.js';
 import { UniqueConstraintError } from 'sequelize';
 

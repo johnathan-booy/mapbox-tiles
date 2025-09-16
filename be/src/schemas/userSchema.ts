@@ -1,5 +1,5 @@
 import { Type } from '@sinclair/typebox';
-import { SuccessResponse, ErrorSchema } from './common.js';
+import { SuccessResponse, ErrorSchema } from './commonSchema.js';
 
 // User data schema
 const UserData = Type.Object({
