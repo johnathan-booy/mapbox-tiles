@@ -1,11 +1,11 @@
 <template>
   <div id="app">
-    <HelloWorld />
+    <List />
   </div>
 </template>
 
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue';
+import List from './components/List.vue';
 </script>
 
 <style scoped>
