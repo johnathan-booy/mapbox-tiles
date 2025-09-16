@@ -1,5 +1,5 @@
 import { Type } from '@sinclair/typebox';
-import { SuccessResponse, ErrorSchema } from './commonSchema.js';
+import { SuccessResponse, ErrorSchema, ListResponse } from './commonSchema.js';
 
 const MapboxTileData = Type.Object({
   id: Type.Number(),
@@ -21,6 +21,19 @@ export const CreateMapboxTileSchema = {
     201: SuccessResponse(MapboxTileData),
     400: ErrorSchema,
     409: ErrorSchema,
+    500: ErrorSchema,
+  },
+};
+
+export const GetMapboxTilesSchema = {
+  querystring: Type.Object({
+    categoryId: Type.Optional(Type.Number()),
+    tileId: Type.Optional(Type.String()),
+    siteId: Type.Optional(Type.Number()),
+  }),
+  response: {
+    200: ListResponse(MapboxTileData),
+    400: ErrorSchema,
     500: ErrorSchema,
   },
 };

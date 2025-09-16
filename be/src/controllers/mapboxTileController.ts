@@ -1,12 +1,13 @@
 import { UniqueConstraintError } from 'sequelize';
+import { sequelize } from '@/config/database.js';
 
 // Models
+import { CategoryModel } from '@/models/categoryModel.js';
 import { MapboxTileModel } from '@/models/mapboxTileModel.js';
 import { TileCategoryModel } from '@/models/tileCategoryModel.js';
-import { CategoryModel } from '@/models/categoryModel.js';
 
 // Types
-import type { CreateMapboxTileSchema } from '@/schemas/mapboxTileSchema.js';
+import type { CreateMapboxTileSchema, GetMapboxTilesSchema } from '@/schemas/mapboxTileSchema.js';
 import type { FastifyReplyTypeBox, FastifyRequestTypeBox } from '@/types/fastify.js';
 
 export default class MapboxTileController {
@@ -19,9 +20,9 @@ export default class MapboxTileController {
 
       const tile = await MapboxTileModel.create({ plantingSiteId, tileId });
 
-      await TileCategoryModel.create({ 
-        mapboxTileId: tile.id, 
-        categoryId 
+      await TileCategoryModel.create({
+        mapboxTileId: tile.id,
+        categoryId,
       });
 
       const category = await CategoryModel.findByPk(categoryId);
@@ -55,6 +56,65 @@ export default class MapboxTileController {
         });
       }
 
+      return reply.code(500).send({
+        status: 'error',
+        message: 'Internal server error',
+      });
+    }
+  }
+
+  static async getMapboxTiles(
+    request: FastifyRequestTypeBox<typeof GetMapboxTilesSchema>,
+    reply: FastifyReplyTypeBox<typeof GetMapboxTilesSchema>
+  ) {
+    try {
+      const { categoryId, tileId, siteId } = request.query;
+
+      // Build SQL query with JOINs
+      const whereConditions = [];
+      const queryParams = [];
+
+      if (tileId) {
+        whereConditions.push('mt.tileId = ?');
+        queryParams.push(tileId);
+      }
+      if (siteId) {
+        whereConditions.push('mt.plantingSiteId = ?');
+        queryParams.push(siteId);
+      }
+      if (categoryId) {
+        whereConditions.push('tc.categoryId = ?');
+        queryParams.push(categoryId);
+      }
+
+      const whereClause = whereConditions.length > 0 ? `WHERE ${whereConditions.join(' AND ')}` : '';
+
+      const query = `
+        SELECT 
+          mt.id,
+          mt.plantingSiteId,
+          mt.tileId,
+          tc.categoryId,
+          c.name as categoryName,
+          mt.createdAt,
+          mt.updatedAt
+        FROM mapboxTiles mt
+        INNER JOIN tileCategories tc ON mt.id = tc.mapboxTileId
+        INNER JOIN categories c ON tc.categoryId = c.id
+        ${whereClause}
+        ORDER BY mt.id DESC
+      `;
+
+      const [results] = await sequelize.query(query, {
+        replacements: queryParams,
+      });
+
+      return reply.code(200).send({
+        status: 'success',
+        data: results,
+      });
+    } catch (error) {
+      console.error('Error fetching mapbox tiles:', error);
       return reply.code(500).send({
         status: 'error',
         message: 'Internal server error',
