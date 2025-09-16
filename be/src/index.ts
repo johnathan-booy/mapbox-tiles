@@ -3,6 +3,7 @@ import fastify from 'fastify';
 // Routes
 import healthRoutes from '@/routes/healthRoutes.js';
 import userRoutes from '@/routes/userRoutes.js';
+import plantingSiteRoutes from './routes/plantingSiteRoutes.js';
 
 const server = fastify({ logger: true });
 
@@ -21,6 +22,7 @@ server.setErrorHandler((error, _request, reply) => {
 
 server.register(healthRoutes);
 server.register(userRoutes);
+server.register(plantingSiteRoutes);
 
 const start = async () => {
   try {
