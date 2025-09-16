@@ -1,15 +1,13 @@
 import { UserModel } from '@/models/userModel.js';
-import type { FastifyReply, FastifyRequest } from 'fastify';
-import { UniqueConstraintError, ValidationError } from 'sequelize';
-
-interface CreateUserBody {
-  firstName: string;
-  lastName: string;
-  email: string;
-}
+import { CreateUserSchema } from '@/schemas/user.js';
+import type { FastifyReplyTypeBox, FastifyRequestTypeBox } from '@/types/fastify.js';
+import { UniqueConstraintError } from 'sequelize';
 
 export default class UserController {
-  static async createUser(request: FastifyRequest<{ Body: CreateUserBody }>, reply: FastifyReply) {
+  static async createUser(
+    request: FastifyRequestTypeBox<typeof CreateUserSchema>,
+    reply: FastifyReplyTypeBox<typeof CreateUserSchema>
+  ) {
     try {
       const { firstName, lastName, email } = request.body;
 
@@ -26,22 +24,15 @@ export default class UserController {
           firstName: user.firstName,
           lastName: user.lastName,
           email: user.email,
-          createdAt: user.createdAt,
-          updatedAt: user.updatedAt,
+          createdAt: user.createdAt.toISOString(),
+          updatedAt: user.updatedAt.toISOString(),
         },
       });
-    } catch (error: unknown) {
+    } catch (error) {
       if (error instanceof UniqueConstraintError) {
         return reply.code(409).send({
           status: 'error',
           message: 'Email already exists',
-        });
-      }
-
-      if (error instanceof ValidationError) {
-        return reply.code(400).send({
-          status: 'error',
-          message: error.errors.map((e) => e.message).join(', '),
         });
       }
 

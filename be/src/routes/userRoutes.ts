@@ -1,18 +1,10 @@
 import UserController from '@/controllers/userController.js';
-import type { FastifyInstance } from 'fastify';
+import { CreateUserSchema } from '@/schemas/user.js';
+import type { FastifyTypeBox } from '@/types/fastify.js';
+import type { TypeBoxTypeProvider } from '@fastify/type-provider-typebox';
 
-const createUserSchema = {
-  body: {
-    type: 'object',
-    required: ['firstName', 'lastName', 'email'],
-    properties: {
-      firstName: { type: 'string', minLength: 1 },
-      lastName: { type: 'string', minLength: 1 },
-      email: { type: 'string', format: 'email' },
-    },
-  },
-};
-
-export default async function userRoutes(fastify: FastifyInstance) {
-  fastify.post('/users', { schema: createUserSchema }, UserController.createUser);
+export default async function userRoutes(fastify: FastifyTypeBox) {
+  const server = fastify.withTypeProvider<TypeBoxTypeProvider>();
+  
+  server.post('/users', { schema: CreateUserSchema }, UserController.createUser);
 }
